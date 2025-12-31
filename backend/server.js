@@ -5,19 +5,38 @@ const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 
 const app = express();
-app.use(cors());
+
+app.get("/", (req, res) => {
+  res.send("Backend is running");
+});
+
+const cors = require("cors");
+
+app.use(cors({
+  origin: "https://yourusername.github.io",
+  methods: ["GET", "POST", "PUT", "DELETE"],
+  allowedHeaders: ["Content-Type", "Authorization"]
+}));
+
+
 app.use(express.json());
 
 const SECRET_KEY = "mysecretkey"; // JWT secret
 
-//connection string to mongoose
+
+/*connection string to mongoose
 mongoose.connect("mongodb://localhost:27017/userDB")
   .then(() => {
     console.log("MongoDB Connected");
   })
   .catch((error) => {inst
     console.log(error);
-  });
+  });*/
+
+  //Connection for deploying
+mongoose.connect(process.env.MONGO_URI)
+  .then(() => console.log("MongoDB Connected"))
+  .catch(err => console.log(err));
 
 
 // User Schema
@@ -118,9 +137,10 @@ app.delete("/users/:id", auth, async (req, res) => {
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
 
-//User logout
+/*User logout
 function logout() {
     localStorage.removeItem("token");       // Clear token
     alert("You have been logged out!");     // Show message
     window.location.href = "login.html";    // Redirect to login page
 }
+*/
